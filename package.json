@@ -1,0 +1,13 @@
+{
+  "name": "landing-de-alex",
+  "version": "1.0.0",
+  "description": "Landing page estática (HTML + CSS + JavaScript, sin frameworks ni build) para **Nauticat Academy**, clases de inglés online en vivo con el **Lic. Alex N.**",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

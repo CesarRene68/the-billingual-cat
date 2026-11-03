@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Retrato ilustrado del Lic. Alex N.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B2744"/>
+      <stop offset="1" stop-color="#1D5BFF"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F8FBFF"/>
+      <stop offset="1" stop-color="#DCE8FA"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E0A47D"/>
+      <stop offset="1" stop-color="#C98760"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="240" height="240" fill="url(#bg)"/>
+  <circle cx="120" cy="106" r="86" fill="#FFFFFF" opacity=".08"/>
+  <circle cx="196" cy="38" r="46" fill="#FFFFFF" opacity=".07"/>
+  <circle cx="38" cy="196" r="54" fill="#FFFFFF" opacity=".05"/>
+
+  <path d="M18 240c4-54 42-78 102-78s98 24 102 78H18Z" fill="url(#shirt)"/>
+  <path d="M96 158h48v28c0 13-10 24-24 24s-24-11-24-24v-28Z" fill="#C98760"/>
+  <path d="M96 164c7 10 15 15 24 15s17-5 24-15v-12H96v12Z" fill="#B97652"/>
+
+  <ellipse cx="120" cy="108" rx="45" ry="51" fill="url(#skin)"/>
+  <circle cx="77" cy="112" r="9" fill="#D0946E"/>
+  <circle cx="163" cy="112" r="9" fill="#D0946E"/>
+
+  <path d="M74 106c-1-36 18-58 46-58s47 22 46 58c-7-20-20-30-46-30s-39 10-46 30Z" fill="#182033"/>
+  <path d="M81 96c5-15 17-23 39-23 20 0 33 7 39 20-8-6-20-9-39-9-18 0-31 4-39 12Z" fill="#26314A"/>
+
+  <path d="M86 104c4-3 9-3 13 0" fill="none" stroke="#182033" stroke-width="3" stroke-linecap="round"/>
+  <path d="M141 104c4-3 9-3 13 0" fill="none" stroke="#182033" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="93" cy="111" rx="3.2" ry="3.6" fill="#182033"/>
+  <ellipse cx="147" cy="111" rx="3.2" ry="3.6" fill="#182033"/>
+
+  <rect x="83" y="98" width="28" height="23" rx="8" fill="none" stroke="#0B2744" stroke-width="2.5" opacity=".75"/>
+  <rect x="129" y="98" width="28" height="23" rx="8" fill="none" stroke="#0B2744" stroke-width="2.5" opacity=".75"/>
+  <path d="M111 108h18" fill="none" stroke="#0B2744" stroke-width="2.5" opacity=".75"/>
+  <path d="M83 107H75M157 107h8" fill="none" stroke="#0B2744" stroke-width="2.5" opacity=".75"/>
+
+  <path d="M120 114c-2 6-3 10 1 12" fill="none" stroke="#B97652" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M108 136c7 6 17 6 24 0" fill="none" stroke="#8F4F39" stroke-width="3" stroke-linecap="round"/>
+  <path d="M104 146c4 2 10 3 16 3s12-1 16-3" fill="none" stroke="#8F4F39" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+
+  <path d="M96 176c8 8 16 12 24 12s16-4 24-12l10 8c-9 10-20 16-34 16s-25-6-34-16l10-8Z" fill="#1D5BFF"/>
+  <circle cx="160" cy="190" r="7" fill="#1D5BFF"/>
+  <path d="M156.5 186.5 158 183l3.5 1.8a5 5 0 0 1 4 0l3.5-1.8 1.5 3.5a5.5 5.5 0 1 1-10 0Z" fill="#fff"/>
+</svg>
