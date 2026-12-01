@@ -1,6 +1,6 @@
-# Nauticat Academy — Landing page
+# THE BILLINGUAL CAT'S WORLD — Landing page
 
-Landing page estática (HTML + CSS + JavaScript, sin frameworks ni build) para **Nauticat Academy**, clases de inglés online en vivo con el **Lic. Alex N.**
+Landing page estática (HTML + CSS + JavaScript, sin frameworks ni build) para **THE BILLINGUAL CAT'S WORLD**, clases de inglés online en vivo con el **Lic. Alex Caballero**
 
 ## Estructura
 
@@ -8,17 +8,14 @@ Landing page estática (HTML + CSS + JavaScript, sin frameworks ni build) para *
 .
 ├── index.html                  Página completa (ES), SEO y JSON-LD
 ├── styles.css                  Sistema de diseño y estilos responsive
-├── script.js                   Menú móvil, header, animaciones y video
+├── script.js                   Menú móvil, header, animaciones y hero
 ├── assets/
-│   ├── hero-1080.mp4           Video del hero para escritorio (15 s, loop)
-│   ├── hero-720.mp4            Video del hero para móvil (15 s, loop)
-│   ├── hero-poster.webp        Poster del video (WebP)
-│   ├── hero-poster.jpg         Poster del video (JPEG, respaldo)
+│   ├── hero-cupulas.jpg        Imagen de fondo del hero
 │   ├── og-image.jpg            Imagen para WhatsApp / redes (1200×630)
 │   ├── apple-touch-icon.png    Icono para iOS
 │   ├── favicon.svg             Favicon
 │   ├── logo.svg                Logotipo (marca de gato)
-│   ├── avatar-alex.svg         Placeholder ilustrado del profesor
+│   ├── avatar-alex.svg         Avatar simbólico del profesor (monograma)
 │   └── fonts/manrope-latin.woff2
 ├── 18284-291012863.mp4         Video original (no se usa directamente)
 ├── 131161-749706760.mp4        Video original sin usar
@@ -35,13 +32,13 @@ python -m http.server 8000
 
 Abre `http://localhost:8000`.
 
-> Abrir `index.html` con doble clic también funciona, pero un servidor local reproduce el video y las rutas de forma más fiable.
+> Abrir `index.html` con doble clic también funciona, pero un servidor local carga las imágenes y las rutas de forma más fiable.
 
 ## Personalización
 
-### 1. Foto real del profesor
+### 1. Avatar o foto del profesor
 
-Sustituye `assets/avatar-alex.svg` por una foto tuya. Dos opciones:
+La landing usa un avatar simbólico (monograma “AC”). Si prefieres una foto real, sustituye `assets/avatar-alex.svg`. Dos opciones:
 
 **Opción A — conservar el nombre del archivo (recomendado, cero cambios de código):**
 
@@ -72,42 +69,27 @@ El dominio de ejemplo es `https://nauticatacademy.com/`. Si publicas en otro dom
 1. Reemplaza todas las apariciones de `https://nauticatacademy.com/` en `index.html` (canonical, Open Graph, Twitter y JSON-LD).
 2. Mantén las rutas de imagen terminadas en `/assets/...`.
 
-### 4. Video del hero
+### 4. Imagen del hero
 
-Los videos actuales están recortados del original `18284-291012863.mp4` (segundos 15–30, sin audio, en loop). Si quieres usar otro video:
+El hero usa `assets/hero-cupulas.jpg` como imagen de fondo, cubierta por un degradado oscuro para mantener legible el texto. Si quieres usar otra imagen:
 
-```bash
-ffmpeg -i nuevo-video.mp4 -t 15 -an \
-  -vf "scale=1920:1080:flags=lanczos,format=yuv420p" \
-  -c:v libx264 -preset slow -crf 28 -movflags +faststart \
-  assets/hero-1080.mp4
-
-ffmpeg -i nuevo-video.mp4 -t 15 -an \
-  -vf "scale=1280:720:flags=lanczos,format=yuv420p" \
-  -c:v libx264 -preset slow -crf 28 -movflags +faststart \
-  assets/hero-720.mp4
-```
-
-Después genera un poster nuevo a partir del primer fotograma del video recortado:
-
-```bash
-ffmpeg -ss 0 -i assets/hero-1080.mp4 -frames:v 1 -update 1 -q:v 2 assets/hero-poster.jpg
-```
-
-Convierte el poster a WebP (por ejemplo con Squoosh o ImageMagick) y guarda `assets/hero-poster.webp`. Usa el primer fotograma para que no haya salto al iniciar la reproducción.
-
-El video se reproduce automáticamente al abrir la página y se elige la versión de 720p en pantallas de hasta 960 px. Si el navegador bloquea el autoplay, el botón o el primer toque lo inician. Si el usuario cambia a movimiento reducido, el video se pausa.
+1. Guarda la nueva imagen en `assets/` (por ejemplo `hero-cupulas.jpg`).
+2. Actualiza el `src` de la imagen del hero en `index.html` y el `preload` del `<head>`.
+3. Usa una imagen horizontal de al menos 1920 px de ancho y optimízala (JPG/WebP). El CSS la recorta con `object-fit: cover`, así que el centro de la imagen es el área más segura.
 
 ### 5. Colores y tipografía
 
 Todo el sistema de diseño está en `styles.css`, dentro de `:root`:
 
 ```css
---navy: #071a2f;
---blue: #1d5bff;
---blue-light: #8fb6ff;
+--ink: #0a0a0a;
+--navy: #0a2540;
+--blue: #0f3057;
+--blue-light: #c3d3e6;
 --white: #ffffff;
 ```
+
+La paleta de marca se compone de azul marino, blanco y negro. Los botones principales usan azul marino sobre fondos claros y se invierten a blanco sobre fondos oscuros (hero, CTA y menú móvil) para mantener el contraste y la jerarquía visual.
 
 La tipografía es Manrope, autoalojada en `assets/fonts/manrope-latin.woff2`. Si cambias de fuente, actualiza el `@font-face` y el `preload` de `index.html`.
 
@@ -116,7 +98,7 @@ La tipografía es Manrope, autoalojada en `assets/fonts/manrope-latin.woff2`. Si
 - Menú móvil con `<dialog>` (cierre con Escape, clic fuera o al elegir un enlace).
 - Header transparente sobre el hero que cambia a blanco con blur al hacer scroll.
 - Animaciones de aparición con `IntersectionObserver` (desactivadas con movimiento reducido).
-- Reproducción automática del video (silenciado) y botón para pausar/reproducir.
+- Imagen de fondo del hero con carga prioritaria (`fetchpriority="high"`).
 - Año del footer actualizado automáticamente.
 - Enlaces `wa.me` con mensajes precargados según la sección.
 - SEO: metadatos, Open Graph, Twitter Card y datos estructurados `EducationalOrganization`, `Person`, `WebSite` y `FAQPage`.
@@ -166,5 +148,5 @@ Después de publicar:
 - [ ] Confirmar el número de WhatsApp y los mensajes precargados.
 - [ ] Cambiar el dominio en canonical, Open Graph, Twitter y JSON-LD.
 - [ ] Revisar textos legales/privacidad si se añaden formularios o analítica.
-- [ ] Probar en móvil real: video, menú y enlaces.
+- [ ] Probar en móvil real: hero, menú y enlaces.
 - [ ] Comprobar que las afirmaciones publicadas (nativo de español, online en vivo, cualquier país) son correctas.
